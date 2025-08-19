@@ -22,7 +22,7 @@ env:
   AIBOTK_CONTACT_RECIVER: ${{ secrets.AIBOTK_CONTACT_RECIVER }}
 
 jobs:
-  DifyWorkflow:　　
+  DifyWorkflow:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
