@@ -1,8 +1,7 @@
 name: Auto
-
 on:
   schedule:
-   - cron: "0 22 * * *"  # 日本時間07:00
+   - cron: "0 22 * * *"  # 修正: 5つのフィールドが必要
   workflow_dispatch:
 
 env:
@@ -27,11 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v2
       - uses: actions/setup-node@v2
-     - name: Run Project
-  env:
-    DIFY_BASE_URL: ${{ secrets.DIFY_BASE_URL }}
-    DIFY_TOKENS:   ${{ secrets.DIFY_TOKENS }}
-    DIFY_INPUTS:   ${{ secrets.DIFY_INPUTS }}
-  run: |
-    yarn workflowDify
-
+      - name: Run Project
+        env:
+          DIFY_BASE_URL: ${{ secrets.DIFY_BASE_URL }}
+          DIFY_TOKENS: ${{ secrets.DIFY_TOKENS }}
+          DIFY_INPUTS: ${{ secrets.DIFY_INPUTS }}
+        run: |
+          yarn
+          yarn workflowDify
