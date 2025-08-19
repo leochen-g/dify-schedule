@@ -23,3 +23,4 @@
   },
   "homepage": "https://github.com/leochen-g/dify-schedule#readme"
 }
+"workflowDify": "node scripts/workflowDify.mjs"
